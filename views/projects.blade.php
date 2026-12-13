@@ -3,6 +3,15 @@
 <script defer src="{{ cmstheme($page, 'list.js') }}"></script>
 @endPushOnce
 
+@if(($data->layout ?? null) === 'feature')
+@pushOnce('foot', 'cms-slideshow-css')
+<link href="{{ cmstheme($page, 'slideshow.css') }}" rel="preload" as="style">
+@endPushOnce
+@pushOnce('foot', 'cms-slideshow')
+<script defer src="{{ cmstheme($page, 'slideshow.js') }}"></script>
+@endPushOnce
+@endif
+
 @if(($data->subtitle ?? null) || ($data->title ?? null) || ($data->text ?? null))
 	<div class="projects-head">
 		@if($data->subtitle ?? null)
@@ -51,15 +60,30 @@
 				</div>
 			@endif
 
-			<div class="list-items" data-list="{{ cmsattr($id ?? '') }}">
-				<ul class="project-list layout-{{ $layout }}">
-					@foreach($items as $project)
-						@include('axis::project-item', ['project' => $project, 'layout' => $layout, 'first' => $loop->first, 'no' => $items->firstItem() + $loop->index])
-					@endforeach
-				</ul>
+			@if($layout === 'feature')
+				<div class="project-slider swiffy-slider slider-item-nogap slider-nav-round slider-nav-dark slider-nav-visible">
+					<ul class="project-list layout-feature slider-container">
+						@foreach($items as $project)
+							@include('axis::project-item', ['project' => $project, 'layout' => $layout, 'first' => true, 'no' => $loop->iteration])
+						@endforeach
+					</ul>
 
-				{{ $items->links() }}
-			</div>
+					@if($items->count() > 1)
+						<button type="button" class="slider-nav slider-nav-prev" aria-label="{{ __('Go to previous') }}"></button>
+						<button type="button" class="slider-nav slider-nav-next" aria-label="{{ __('Go to next') }}"></button>
+					@endif
+				</div>
+			@else
+				<div class="list-items" data-list="{{ cmsattr($id ?? '') }}">
+					<ul class="project-list layout-{{ $layout }}">
+						@foreach($items as $project)
+							@include('axis::project-item', ['project' => $project, 'layout' => $layout, 'first' => $loop->first, 'no' => $items->firstItem() + $loop->index])
+						@endforeach
+					</ul>
+
+					{{ $items->links() }}
+				</div>
+			@endif
 
 			<script type="application/ld+json">{!! cmsjson(array_filter([
 				'@@context' => 'https://schema.org',

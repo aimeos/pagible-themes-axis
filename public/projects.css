@@ -212,20 +212,35 @@
     gap: clamp(2.5rem, 4vw, 4rem) 2rem;
 }
 
-/* Feature: one project at a time across the full width */
+/* Feature: slideshow with one project at a time across the full width */
 
-.project-list.layout-feature {
-    grid-template-columns: minmax(0, 1fr);
+.project-slider {
+    container-type: inline-size;
 }
 
-.project-list.layout-feature > :first-child .project-media :is(picture, img) {
+.project-list.layout-feature {
+    align-items: start;
+}
+
+.project-list.layout-feature > .project-item {
+    display: grid;
+}
+
+.project-list.layout-feature .project-media :is(picture, img) {
     aspect-ratio: 21 / 9;
 }
 
-.project-list.layout-feature > :first-child .name {
+.project-list.layout-feature .name {
     font-size: clamp(1.75rem, 3.5vw, 2.75rem);
     font-weight: 300;
     letter-spacing: -0.03em;
+}
+
+/* Arrows centered on the photo above the clickable project link */
+.project-slider .slider-nav {
+    bottom: auto;
+    z-index: 2;
+    height: calc(100cqi * 9 / 21);
 }
 
 /* Index: numbered table rows with a floating preview on hover */

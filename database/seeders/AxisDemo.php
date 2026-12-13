@@ -469,6 +469,7 @@ class AxisDemo extends AbstractDemo
                 'layout' => 'feature',
                 'parent-page' => ['value' => $projectsId, 'label' => 'Projects'],
                 'order' => '_lft',
+                'limit' => 4,
             ]],
             ['id' => Utils::uid(), 'type' => 'cards', 'group' => 'main', 'data' => [
                 'title' => 'What we do',

@@ -27,8 +27,7 @@ class Projects
     public function __invoke( Request $request, PageView $page, object $item ) : object
     {
         $editor = Permission::previews( $request->user() );
-        // the featured layout shows one project at a time
-        $limit = ( $item->data->layout ?? null ) === 'feature' ? 1 : min( 100, max( 1, (int) ( $item->data->limit ?? 12 ) ) );
+        $limit = min( 100, max( 1, (int) ( $item->data->limit ?? 12 ) ) );
         $value = ( $item->data->filters ?? false ) ? $request->query( 'typology' ) : null;
 
         $all = $this->projects( $page, $item, $editor );
@@ -37,7 +36,8 @@ class Projects
 
         $list = $typology !== '' ? $all->filter( fn( $project ) => ( $project->data->typology ?? null ) === $typology ) : $all;
         $list = $this->sort( $list, (string) ( $item->data->order ?? '_lft' ) );
-        $pageNo = max( 1, $request->integer( 'p' ) );
+        // the featured layout shows the projects of the first page as slideshow
+        $pageNo = ( $item->data->layout ?? null ) === 'feature' ? 1 : max( 1, $request->integer( 'p' ) );
 
         $result = new LengthAwarePaginator( $list->forPage( $pageNo, $limit )->values(), $list->count(), $limit, $pageNo, [
             'path' => $request->url(),
