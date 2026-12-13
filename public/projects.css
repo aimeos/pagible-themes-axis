@@ -1,5 +1,5 @@
 /**
- * Axis Theme - Project lists as image grid, featured project or numbered index with typology filters
+ * Axis Theme - Project lists as image grid, single featured project or numbered index with typology filters
  * @license MIT, https://opensource.org/license/MIT
  */
 
@@ -212,15 +212,10 @@
     gap: clamp(2.5rem, 4vw, 4rem) 2rem;
 }
 
-/* Feature: the first project across the full width, the others in two columns */
+/* Feature: one project at a time across the full width */
 
 .project-list.layout-feature {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
-    gap: clamp(3rem, 5vw, 5rem) 2rem;
-}
-
-.project-list.layout-feature > :first-child {
-    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .project-list.layout-feature > :first-child .project-media :is(picture, img) {

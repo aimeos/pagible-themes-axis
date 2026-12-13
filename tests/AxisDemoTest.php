@@ -47,12 +47,24 @@ class AxisDemoTest extends ThemeTestAbstract
         $response->assertSee( '"dayOfWeek":"https://schema.org/Friday","opens":"09:00","closes":"16:00"', false );
         $response->assertSeeInOrder( ['<li class="enquiry">', '<a href="/contact#enquiry">Start a project</a>'], false );
         $response->assertSee( 'class="project-list layout-feature"', false );
-        $response->assertSeeInOrder( ['Haus am Elbhang', 'Mediathek Altona', 'Elbkontor', 'Feuerwache Nord'] );
+        $response->assertSee( 'Haus am Elbhang' );
+        $response->assertDontSee( 'Mediathek Altona' );
+        $response->assertSee( 'class="page-link" href="http://localhost?p=2"', false );
         $response->assertSee( 'German Architecture Prize 2023' );
         $response->assertDontSee( 'Villa Sa Punta' );
         $response->assertDontSee( 'class="project-filters"', false );
         $response->assertSee( 'Sandtorkai 41' );
         $response->assertSee( '&copy; 2006–', false );
+    }
+
+
+    public function testHomeNextProject() : void
+    {
+        $response = $this->get( '/?p=2' );
+
+        $response->assertOk();
+        $response->assertSee( 'Mediathek Altona' );
+        $response->assertDontSee( 'Haus am Elbhang</a>', false );
     }
 
 
